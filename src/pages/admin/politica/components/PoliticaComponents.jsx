@@ -72,7 +72,7 @@ const PoliticaComponent = () => {
   return (
     <div className="flex flex-col gap-6">
       {/* Contenedor principal */}
-      <div className="bg-white p-6 rounded-xl shadow-md overflow-hidden">
+      <div className="bg-white p-4 rounded-xl shadow-md overflow-hidden sm:p-6">
         <div className="flex flex-col gap-4">
           <input
             type="text"
@@ -99,7 +99,7 @@ const PoliticaComponent = () => {
       <div className="flex justify-center mt-2">
         <button
           onClick={handleGuardar}
-          className="flex items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition text-lg font-medium shadow-md"
+          className="w-full flex justify-center items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition text-lg font-medium shadow-md sm:w-max"
         >
           <FaSave className="text-xl" />
           Guardar

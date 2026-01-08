@@ -53,45 +53,45 @@ const StatCard = () => {
     {
       title: "Productos",
       value: stats.productos,
-      icon: <FaBox size={45} />,
+      icon: <FaBox className="w-6 h-6 lg:w-8 lg:h-8" />,
       iconColor: "bg-gray-800",
     },
     {
       title: "Categorías",
       value: stats.categorias,
-      icon: <FaTags size={45} />,
+      icon: <FaTags className="w-6 h-6 lg:w-8 lg:h-8" />,
       iconColor: "bg-blue-500",
     },
     {
       title: "Cupones",
       value: stats.cupones,
-      icon: <FaTicketAlt size={45} />,
+      icon: <FaTicketAlt className="w-6 h-6 lg:w-8 lg:h-8" />,
       iconColor: "bg-green-500",
     },
     {
       title: "Hora actual",
       value: currentTime,
-      icon: <FaClock size={45} />,
+      icon: <FaClock className="w-6 h-6 lg:w-8 lg:h-8" />,
       iconColor: "bg-pink-600",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div className="grid grid-cols-1 gap-6 mb-8 sm:grid-cols-2 xl:grid-cols-4 ">
       {cards.map((stat, index) => (
         <div
           key={index}
-          className="relative bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex flex-col justify-center h-[115px]"
+          className="relative bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex flex-col justify-center "
         >
           <div className="flex items-center">
-            <div
-              className={`w-1/4 flex items-center justify-center p-3 rounded-lg text-white ${stat.iconColor} shadow-md`}
-            >
+
+            <div className={`flex items-center justify-center p-3 rounded-lg text-white ${stat.iconColor} shadow-md`}>
               {stat.icon}
             </div>
+
             <div className="ml-4 flex flex-col justify-center">
               <span className="text-sm font-medium text-gray-500">{stat.title}</span>
-              <span className="text-2xl font-bold text-gray-900">
+              <span className="text-2xl font-bold text-gray-900 lg:text-lg">
                 {typeof stat.value === "number" ? (
                   <CountUp
                     from={0}
@@ -99,7 +99,7 @@ const StatCard = () => {
                     separator=","
                     direction="up"
                     duration={1.2}
-                    className="count-up-text"
+                    className="text-2xl lg:text-xl"
                   />
                 ) : (
                   stat.value

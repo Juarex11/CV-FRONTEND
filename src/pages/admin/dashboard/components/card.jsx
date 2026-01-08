@@ -102,11 +102,11 @@ const UploadImagesCard = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full mb-10">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full mb-7 lg:mb-0">
       {/* 🔹 LOGO */}
-      <div className="bg-white rounded-2xl p-6 shadow-md h-[500px] flex flex-col justify-between relative">
+      <div className="bg-white rounded-2xl p-6 shadow-md flex flex-col justify-between relative">
         <div>
-          <h2 className="text-xl font-semibold text-gray-700 mb-4 text-left">Logo</h2>
+          <h2 className="text-xl font-semibold text-gray-700 mb-4 ">Logo</h2>
 
           <div className="relative group w-full flex items-center justify-center">
             {logo ? (
@@ -145,27 +145,28 @@ const UploadImagesCard = () => {
         </div>
 
         {/* 🔸 Botones Logo */}
-        <div className="flex items-center justify-center gap-4 mt-6">
+        <div className="flex items-center pt-6 justify-center gap-4 lg:grid lg:grid-cols-1 xl:grid-cols-2">
           <button
             onClick={() => handleCancel("logo")}
-            className="flex items-center gap-2 bg-gray-400 hover:bg-gray-500 text-white px-5 py-2.5 rounded-lg transition-all duration-200"
+            className="flex items-center gap-2 bg-gray-400 hover:bg-gray-500 text-white px-5 py-2.5 rounded-lg transition-all duration-200 lg:p-0 lg:py-2.5 lg:justify-center"
           >
-            <RiCloseCircleLine className="text-lg" />
+            <RiCloseCircleLine className="text-xl" />
             Cancelar
           </button>
 
           <button
             onClick={() => handleSave("logo")}
-            className="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-lg transition-all duration-200"
+            className="flex items-center gap-2 bg-green-600 text-white px-5 py-2.5 rounded-lg transition-all 
+            duration-200 lg:p-0 lg:py-2.5 lg:justify-center"
           >
-            <RiSave3Line className="text-lg" />
+            <RiSave3Line className="text-xl" />
             Guardar
           </button>
         </div>
       </div>
 
       {/* 🔹 BANNER */}
-      <div className="bg-white rounded-2xl p-6 shadow-md lg:col-span-2 h-[500px] flex flex-col justify-between relative">
+      <div className="bg-white rounded-2xl p-6 shadow-md lg:col-span-2 flex flex-col justify-between relative">
         <div>
           <h2 className="text-xl font-semibold text-gray-700 mb-4 text-left">Banner</h2>
 

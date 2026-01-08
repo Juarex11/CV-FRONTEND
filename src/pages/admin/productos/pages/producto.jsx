@@ -13,6 +13,12 @@ const ProductPage = () => {
   const [refreshKey, setRefreshKey] = useState(0);
   const [categoriaNombre, setCategoriaNombre] = useState("");
 
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true)
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed(prev => !prev)
+  }
+
   const { id_categoria } = useParams();
 
   // Obtener nombre de categoría actual
@@ -69,16 +75,15 @@ const ProductPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-gray-100 relative">
 
-      {/* SIDEBAR — ahora colapsa en tablet */}
-      <div className="hidden md:block w-64 bg-gray-800 text-white flex-shrink-0">
-        <Sidebar />
-      </div>
+      <Sidebar isCollapsed={sidebarCollapsed} toggleSidebar={toggleSidebar} />
+
 
       {/* MAIN */}
-      <div className="flex-grow flex flex-col">
-        <HeaderAdmin />
+      <section className="max-h-screen flex flex-col overflow-y-auto grow">
+
+        <HeaderAdmin toggleSidebar={toggleSidebar} />
 
         <main className="flex-grow p-4 md:p-8 overflow-y-auto relative">
           <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
@@ -90,7 +95,7 @@ const ProductPage = () => {
             {/* 🔍 BUSCADOR + BOTÓN RESPONSIVE */}
             <div className="flex flex-col md:flex-row md:items-center md:gap-6 mb-8">
 
-              <div className="w-full md:w-[85%]">
+              <div className="grow">
                 <input
                   type="text"
                   placeholder="Buscar producto..."
@@ -101,7 +106,7 @@ const ProductPage = () => {
                 />
               </div>
 
-              <div className="w-full md:w-[15%] mt-4 md:mt-0">
+              <div className="mt-4 md:mt-0">
                 <button
                   onClick={() => {
                     setEditingProduct(null);
@@ -136,7 +141,7 @@ const ProductPage = () => {
             onSuccess={handleSaveProduct}
           />
         </main>
-      </div>
+      </section>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import { MenuIcon } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   RiSearchLine,
@@ -15,7 +16,7 @@ import {
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.min.css";
 
-const HeaderAdmin = () => {
+const HeaderAdmin = ({ toggleSidebar }) => {
   const [adminName, setAdminName] = useState("Administrador");
   const [adminEmail, setAdminEmail] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -200,9 +201,15 @@ const HeaderAdmin = () => {
   return (
     <>
       {/* HEADER */}
-      <header className="flex items-center justify-between bg-white px-8 py-4 border-b border-gray-200 relative">
-        <form onSubmit={handleSearch} className="relative w-1/3">
+      <header className="flex justify-between bg-white px-5 py-4 border-b border-gray-200 relative lg:px-8">
+        <form onSubmit={handleSearch} className="hidden relative w-1/3 lg:block">
         </form>
+
+        <button className="p-2 rounded-lg bg-neutral-800 text-white lg:hidden"
+        type="button"
+        onClick={() => toggleSidebar()}>
+          <MenuIcon />
+        </button>
 
         <div
           className="flex items-center gap-2 cursor-pointer px-3 py-1 admin-menu select-none"

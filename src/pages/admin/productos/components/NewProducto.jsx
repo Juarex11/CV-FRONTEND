@@ -147,7 +147,7 @@ const ProductModal = ({ isOpen, onClose, categoryId, onSuccess }) => {
         onClick={onClose}
       ></div>
 
-      <div className="relative ml-auto w-full sm:w-2/5 h-full bg-white shadow-2xl p-6 animate-slideIn flex flex-col">
+      <div className="relative ml-auto w-full sm:w-3/5 h-full bg-white shadow-2xl p-6 animate-slideIn flex flex-col">
 
         {/* ERROR GENERAL */}
         {errors.general && (

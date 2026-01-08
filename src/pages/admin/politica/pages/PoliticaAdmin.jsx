@@ -5,6 +5,11 @@ import PoliticaComponent from "../components/PoliticaComponents";
 
 const PoliticaAdmin = () => {
   const [empresaNombre, setEmpresaNombre] = useState("Mi Empresa");
+  const [sideBarCollapsed, setSidebarCollapsed] = useState(true)
+
+  const toggleSidebar =() => {
+    setSidebarCollapsed(prev => !prev)
+  }
 
   // --- Obtener nombre de la empresa ---
   useEffect(() => {
@@ -39,14 +44,12 @@ const PoliticaAdmin = () => {
   return (
     <div className="flex min-h-screen bg-gray-100">
       {/* Sidebar */}
-      <div className="w-64 bg-gray-800 text-white flex-shrink-0">
-        <Sidebar />
-      </div>
+      <Sidebar isCollapsed={sideBarCollapsed} toggleSidebar={toggleSidebar} />
 
       {/* Contenido */}
-      <div className="flex-grow flex flex-col">
-        <HeaderAdmin />
-        <main className="flex-grow p-8 overflow-y-auto">
+      <div className="max-h-screen flex flex-col overflow-y-auto grow">
+        <HeaderAdmin toggleSidebar={toggleSidebar} />
+        <main className="flex-grow p-5 overflow-y-auto lg:p-8">
           <h1 className="text-3xl font-bold text-gray-800 mb-6">Gestion de Políticas</h1>
           <PoliticaComponent />
         </main>

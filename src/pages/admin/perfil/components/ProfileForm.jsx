@@ -115,8 +115,7 @@ const ProfileForm = () => {
     fetchEmpresa();
   }, []);
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -189,11 +188,11 @@ const ProfileForm = () => {
 
   return (
     <div className="bg-white p-6 rounded-xl shadow-md flex flex-col gap-6">
-      <div className="flex gap-8">
+      <section className="flex flex-col gap-4 lg:flex-row lg:gap-8">
         {/* Formulario */}
-        <div className="w-1/2 flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4 lg:w-1/2">
           <div>
-            <label className="block text-gray-700 font-semibold">Nombre</label>
+            <label className="text-gray-700 font-semibold">Nombre</label>
             <input
               type="text"
               name="nombre"
@@ -204,7 +203,7 @@ const ProfileForm = () => {
           </div>
 
           <div>
-            <label className="block text-gray-700 font-semibold">Teléfono</label>
+            <label className="text-gray-700 font-semibold">Teléfono</label>
             <input
               type="text"
               name="telefono"
@@ -215,7 +214,7 @@ const ProfileForm = () => {
           </div>
 
           <div>
-            <label className="block text-gray-700 font-semibold">
+            <label className="whitespace-nowrap text-gray-700 font-semibold">
               Horario de atención
             </label>
             <input
@@ -228,7 +227,7 @@ const ProfileForm = () => {
           </div>
 
           <div>
-            <label className="block text-gray-700 font-semibold">
+            <label className="text-gray-700 font-semibold">
               Dirección actual
             </label>
             <textarea
@@ -241,29 +240,29 @@ const ProfileForm = () => {
 
         {/* Mapa */}
         <div className="flex-1 flex flex-col gap-2">
-          <form onSubmit={handleSearch} className="flex w-full mb-3 items-center gap-2">
+          <form className="flex flex-col w-full mb-3 gap-2 lg:flex-row lg:items-center"
+            onSubmit={handleSearch}>
+            
             <label className="text-gray-700 font-semibold">Buscar:</label>
-            <input
+
+            <input  className="flex-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
               type="text"
               placeholder="Ingrese dirección..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500"
-            />
-            <button
-              type="submit"
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
-            >
+              onChange={(e) => setSearch(e.target.value)}/>
+
+            <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+              type="submit">
               Buscar
             </button>
           </form>
 
-          <div className="w-full rounded-lg overflow-hidden shadow-md border">
+          <div className="h-96 w-full rounded-lg overflow-hidden shadow-md border">
             <MapContainer
               center={position}
               zoom={13}
               scrollWheelZoom
-              className="h-[400px] w-full"
+              className="z-0 h-96 w-full"
             >
               <TileLayer
                 attribution='&copy; <a href="https://www.google.com/maps">Google Maps</a>'
@@ -278,12 +277,12 @@ const ProfileForm = () => {
             </MapContainer>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Redes sociales */}
       <div>
         <h2 className="font-semibold text-gray-700 mb-2">Redes Sociales</h2>
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-5 lg:flex-row lg:overflow-x-auto">
           <div className="flex-1 flex items-center gap-2 border rounded-lg px-3 py-2">
             <FaFacebookF className="text-blue-600" />
             <input
@@ -374,7 +373,7 @@ const ProfileForm = () => {
       <div className="flex justify-center">
         <button
           onClick={handleSubmit}
-          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+          className="w-full bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition lg:w-max"
         >
           Guardar
         </button>

@@ -9,7 +9,7 @@ const CuponPage = () => {
   const [editingCupon, setEditingCupon] = useState(null);
   const [empresaNombre, setEmpresaNombre] = useState("Bembos");
   const [cupones, setCupones] = useState([]);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sideBarCollapsed, setSideBarCollapsed] = useState(true);
 
   // --- Traer nombre de empresa ---
   useEffect(() => {
@@ -24,6 +24,10 @@ const CuponPage = () => {
     };
     fetchEmpresa();
   }, []);
+
+  const toggleSidebar = () => {
+    setSideBarCollapsed(prev => !prev)
+  } 
 
   // --- Cargar cupones ---
   const fetchCupones = async () => {
@@ -72,36 +76,20 @@ const CuponPage = () => {
     setTimeout(() => window.location.reload(), 2000);
   };
 
+
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="min-h-screen flex bg-gray-100 relative">
 
-      {/* --- SIDEBAR PC --- */}
-      <div className="hidden lg:block w-64 bg-gray-800 text-white flex-shrink-0">
-        <Sidebar />
-      </div>
-
-      {/* --- SIDEBAR MOBILE --- */}
-      {sidebarOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-black/40"
-            onClick={() => setSidebarOpen(false)}
-          ></div>
-
-          <div className="absolute left-0 top-0 h-full w-64 bg-gray-800 shadow-2xl">
-            <Sidebar closeSidebar={() => setSidebarOpen(false)} />
-          </div>
-        </div>
-      )}
+      <Sidebar isCollapsed={sideBarCollapsed} toggleSidebar={toggleSidebar} />
 
       {/* --- CONTENIDO PRINCIPAL --- */}
-      <div className="flex-grow flex flex-col w-full">
+      <section className="grow flex flex-col overflow-x-auto">
 
         {/* HEADER */}
-        <HeaderAdmin openSidebar={() => setSidebarOpen(true)} />
+        <HeaderAdmin toggleSidebar={toggleSidebar} />
 
         {/* MAIN */}
-        <main className="flex-grow p-4 sm:p-6 lg:p-8 overflow-y-auto relative">
+        <main className="p-4 sm:p-6 lg:p-8 overflow-x-auto relative">
 
           {/* Header de página */}
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
@@ -121,15 +109,15 @@ const CuponPage = () => {
           </div>
 
           {/* Tabla */}
-          <div className="w-full overflow-x-auto rounded-lg">
-  <CuponTable
-    cupones={cupones}
-    onEdit={(cupon) => {
-      setEditingCupon(cupon);
-      setIsModalOpen(true);
-    }}
-  />
-</div>
+          <div className=" overflow-x-auto rounded-lg">
+            <CuponTable
+              cupones={cupones}
+              onEdit={(cupon) => {
+                setEditingCupon(cupon);
+                setIsModalOpen(true);
+              }}
+            />
+          </div>
 
           {/* Modal */}
           <NewCupon
@@ -142,7 +130,7 @@ const CuponPage = () => {
             }}
           />
         </main>
-      </div>
+      </section>
     </div>
   );
 };

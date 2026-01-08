@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  RiDashboardLine,
   RiApps2Line,
   RiUser3Line,
   RiShareLine,
   RiLogoutCircleRLine,
 } from "react-icons/ri";
 import { FaTicket } from "react-icons/fa6";
-import { FaHome } from "react-icons/fa";
-import { BsShieldCheck } from "react-icons/bs";
+import { FaBox, FaHome } from "react-icons/fa";
+import { BsShieldCheck, BsWindowSidebar } from "react-icons/bs";
 
-const SidebarAdmin = () => {
+const SidebarAdmin = ({ isCollapsed, toggleSidebar }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [categorias, setCategorias] = useState([]);
@@ -71,6 +70,7 @@ const SidebarAdmin = () => {
         { name: "Dashboard", path: "/admin/dashboard", icon: <FaHome /> },
         { name: "Perfil", path: "/admin/profile", icon: <RiUser3Line /> },
         { name: "Cupon", path: "/admin/cupon", icon: <FaTicket /> },
+        { name: "Productos", path: "/admin/productos", icon: <FaBox /> },
         {
           name: "Categorías",
           path: "/admin/categorias",
@@ -97,10 +97,15 @@ const SidebarAdmin = () => {
   };
 
   return (
-    <aside className="fixed top-0 left-0 bottom-0 w-64 bg-[#1F1F1F] text-white flex flex-col shadow-xl overflow-hidden">
-      {/* Encabezado con logo desde API */}
-      <div className="pt-5 pb-3 flex flex-col items-center justify-center border-b border-gray-700">
-        <div className="w-40 h-28 flex items-center justify-center -mt-2">
+    <aside className={`fixed w-0 z-50 top-0 left-0 h-screen bg-[#1F1F1F] text-white flex flex-col shadow-xl overflow-hidden 
+    ${ !isCollapsed && "w-[16.5rem]" } whitespace-nowrap duration-200
+    lg:min-w-max lg:static lg:whitespace-normal lg:transition-none`}>
+
+      {/* Encabezado con logo desde API (en fono se oculta) */}
+      <header className="p-4 flex items-center justify-between border-b border-gray-700 
+      lg:pt-5 lg:flex-col">
+
+        <div className="hidden w-40 h-28 items-center justify-center -mt-2 lg:flex">
           {logoUrl ? (
             <img
               src={logoUrl}
@@ -115,14 +120,21 @@ const SidebarAdmin = () => {
 
         {/* Nombre de la empresa */}
         {nombreEmpresa && (
-          <p className="mt-1 text-base font-semibold text-center text-white">
+          <p className="text-base font-semibold text-center text-white lg:pt-2">
             {nombreEmpresa}
           </p>
         )}
-      </div>
+
+        {/* Button to collapse sidebar (only visible on phone) */}
+        <button className="p-1.5 rounded-lg bg-neutral-700 lg:hidden"
+        type="button"
+        onClick={() => toggleSidebar()}>
+          <BsWindowSidebar />
+        </button>
+      </header>
 
       {/* NAV PRINCIPAL */}
-      <nav className="flex-1 p-4 overflow-y-auto custom-scroll">
+      <nav className="flex-1 p-4 overflow-y-auto overflow-x-hidden h-max">
         {sections.map((section, idx) => (
           <div key={idx} className="mb-6">
             <h3 className="text-sm uppercase text-gray-400 mb-2 font-semibold tracking-wider">

@@ -8,6 +8,11 @@ import ChartCard from "../components/card";
 
 const Dashboard = () => {
   const [empresaNombre, setEmpresaNombre] = useState("Bembos"); // valor por defecto
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true)
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed(prev => !prev)
+  }
 
   // --- Traer nombre de la empresa ---
   useEffect(() => {
@@ -40,17 +45,16 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-gray-100 relative">
       {/* Sidebar */}
-      <div className="w-64 flex-shrink-0">
-        <SidebarAdmin />
-      </div>
+      
+      <SidebarAdmin isCollapsed={sidebarCollapsed} toggleSidebar={toggleSidebar} />
 
       {/* Contenido principal */}
-      <div className="flex-grow flex flex-col">
-        <HeaderAdmin />
+      <div className="max-h-screen flex flex-col overflow-y-auto grow">
+        <HeaderAdmin toggleSidebar={toggleSidebar} />
 
-        <main className="p-8 overflow-y-auto bg-gray-100">
+        <main className="p-5 overflow-y-auto bg-gray-100 lg:p-8">
           <StatCard />
           <ChartCard />
         </main>

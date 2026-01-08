@@ -149,6 +149,19 @@ function App() {
             )
           }
         />
+
+        <Route
+          path="/admin/productos"
+          element={
+            isSmallScreen ? (
+              <Navigate to="/home" replace />
+            ) : (
+              <PrivateRoute>
+                <ProductoAdmin />
+              </PrivateRoute>
+            )
+          }
+        />
       </Routes>
     </Router>
   );
